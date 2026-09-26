@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "School institutional profile and academic configuration",
+      "type": "object",
+      "properties": {
+        "school": {
+          "type": "object",
+          "description": "Institutional identity info"
+        },
+        "academicConfig": {
+          "type": "object",
+          "description": "Active year, term, and grading configurations"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last modification"
+        }
+      },
+      "required": ["school", "academicConfig", "updatedAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Staff and system user accounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrator", "Head Teacher", "DOS", "Examination Officer", "Teacher"] },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "teacherId": { "type": "string" },
+        "photo": { "type": "string" }
+      },
+      "required": ["id", "name", "username", "role", "status"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student learner record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "admission": { "type": "string" },
+        "name": { "type": "string" },
+        "className": { "type": "string" },
+        "stream": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Transferred", "Graduated"] },
+        "dob": { "type": "string" },
+        "guardianPhone": { "type": "string" },
+        "photo": { "type": "string" }
+      },
+      "required": ["id", "admission", "name", "className", "stream", "gender", "status"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teaching faculty staff profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "userId": { "type": "string" },
+        "initials": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Class grade and streams structure",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "level": { "type": "string", "enum": ["O-Level", "A-Level"] },
+        "streams": { "type": "array" }
+      },
+      "required": ["id", "name", "level", "streams"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Curriculum academic subject",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "level": { "type": "string", "enum": ["O-Level", "A-Level"] },
+        "papers": { "type": "string" },
+        "type": { "type": "string", "enum": ["General", "Principal", "Subsidiary"] }
+      },
+      "required": ["id", "code", "name", "level", "type"]
+    },
+    "ContinuousAssessment": {
+      "title": "ContinuousAssessment",
+      "description": "Continuous assessment record for 20% UNEB/NCDC",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "term": { "type": "string" },
+        "className": { "type": "string" },
+        "stream": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "maxMark": { "type": "number" },
+        "scores": { "type": "object" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "academicYear", "term", "className", "stream", "subject", "title", "maxMark", "scores"]
+    },
+    "EndOfTermMark": {
+      "title": "EndOfTermMark",
+      "description": "End of term examination mark out of 80",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "term": { "type": "string" },
+        "className": { "type": "string" },
+        "stream": { "type": "string" },
+        "subject": { "type": "string" },
+        "studentId": { "type": "string" },
+        "score": { "type": "number" }
+      },
+      "required": ["id", "academicYear", "term", "className", "stream", "subject", "studentId", "score"]
+    },
+    "FullDatabaseSync": {
+      "title": "FullDatabaseSync",
+      "description": "Consolidated school database payload for real-time syncing",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "version": { "type": "string" },
+        "data": { "type": "object" }
+      },
+      "required": ["updatedAt", "version", "data"]
+    }
+  },
+  "firestore": {
+    "/school_state/{docId}": {
+      "schema": "FullDatabaseSync",
+      "description": "Consolidated school database document for cloud sync and offline continuity"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of student learner records"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Staff user directory"
+    },
+    "/classes/{classId}": {
+      "schema": "SchoolClass",
+      "description": "Classes and streams list"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "Academic subjects list"
+    },
+    "/continuous_assessments/{caId}": {
+      "schema": "ContinuousAssessment",
+      "description": "Continuous assessment records"
+    },
+    "/end_of_term_marks/{markId}": {
+      "schema": "EndOfTermMark",
+      "description": "Terminal exam marks"
+    }
+  }
+}

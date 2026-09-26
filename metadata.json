@@ -1,0 +1,6 @@
+{
+  "name": "School Management Information System (SMIS)",
+  "description": "Dynamic School Management Information System for Masaba Secondary School, Budadiri with Academic Year + Term assessment architecture, Continuous Assessment (20%), End-of-Term Examination (80%), automatic results calculation, user photos, and security control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
