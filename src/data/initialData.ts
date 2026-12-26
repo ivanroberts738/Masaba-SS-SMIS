@@ -591,7 +591,6 @@ export const INITIAL_DATA: AppDatabase = {
       phone: '',
       role: 'Administrator',
       status: 'Active',
-      password: 'admin',
       teacherId: null,
     },
     {
@@ -602,7 +601,6 @@ export const INITIAL_DATA: AppDatabase = {
       phone: '+256 772 123 456',
       role: 'Administrator',
       status: 'Active',
-      password: 'password123',
       teacherId: null,
     },
     {
@@ -613,7 +611,6 @@ export const INITIAL_DATA: AppDatabase = {
       phone: '',
       role: 'Administrator',
       status: 'Active',
-      password: 'password123',
       teacherId: null,
     }
   ],

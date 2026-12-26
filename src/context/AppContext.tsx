@@ -473,8 +473,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return false;
     }
 
-    // Password validation (default 'admin' or user password)
-    if (password && user.password && user.password !== password) {
+    // A blank password, or an account without one, never signs in
+    if (!password || !user.password || user.password !== password) {
       showToast('Incorrect password entered.', 'error');
       return false;
     }
